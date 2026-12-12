@@ -178,23 +178,29 @@ searchPanel.querySelector(".site-search").addEventListener("submit", event => {
   sky.innerHTML = '<div class="paper-sky-field"></div><div class="paper-sky-taps"></div>';
   sheet.querySelector(".paper-fibres").after(sky);
 
-  // Desktop and narrow-screen positions keep the stars around the reading areas.
-  const positions = [
-    [4, 3, 16, 8], [36, 78, 12, 7], [61, 94, 14, 8],
-    [8, 95, 32, 7], [43, 36, 33, 6], [89, 88, 24, 7],
-    [96, 97, 46, 9], [3, 3, 61, 7], [94.5, 96, 65, 8],
-    [7, 3, 81, 8], [51, 44, 86, 6], [97, 97, 88, 7],
-    [74, 81, 92, 7], [31, 13, 29.5, 8], [52, 53, 11, 7],
-    [5.6, 4, 39, 7], [55, 71, 27.4, 8], [98, 97, 21, 6],
-    [10.5, 13, 51.5, 7], [48.5, 48, 51.2, 8], [98, 97, 74.5, 7],
-    [4.5, 3, 73, 7], [67, 58, 91, 8], [26, 69, 57, 7],
+  // The home illustration and reading pages leave room in different places.
+  const positions = sheet.classList.contains("homepage-artboard") ? [
+    [3.7, 15.2, 2.6, 19.7, 16], [29.6, 9.5, 91.5, 14.2, 14], [38.5, 13.6, 77.5, 21.1, 19],
+    [43.3, 18.8, 95.5, 27, 13], [33.8, 31, 46.4, 29.7, 17], [7.1, 34.5, 18.8, 31.2, 13],
+    [96.2, 18.9, 95.5, 36.8, 15], [96.6, 40.7, 97, 49.6, 16], [46.5, 51.8, 62.2, 54, 13],
+    [4.1, 60.6, 2.6, 60.4, 14], [2.6, 72.7, 2.6, 77.7, 16], [49, 69, 50.6, 87.1, 12],
+    [95.6, 65.4, 97.3, 68.7, 15], [57.2, 88, 55, 91.7, 14], [71.5, 91.2, 96.9, 83.7, 18],
+    [90.5, 85.8, 31.1, 90.8, 13], [10.5, 92.3, 84.8, 12, 12], [37.4, 93.2, 36.4, 54.4, 12],
+  ] : [
+    [4.6, 15.6, 2.6, 19, 16], [28.6, 13.6, 43, 13.1, 14], [39.3, 18.8, 97.2, 20.2, 17],
+    [59.7, 14.5, 56, 26.4, 13], [74.2, 12.9, 96.9, 28, 15], [95.6, 18.1, 97.4, 12.1, 17],
+    [3.6, 36, 2.8, 34.7, 14], [96.7, 34.8, 97.2, 41.4, 13], [5, 49, 2.6, 58.6, 16],
+    [97.2, 59, 97.3, 52.2, 15], [3.1, 66.8, 2.8, 75.7, 14], [95.2, 73, 97.2, 69, 17],
+    [5.1, 88, 2.6, 89, 14], [97.2, 91.2, 97.4, 87.1, 16], [65, 89.2, 75, 96.1, 13],
+    [29.1, 91, 39, 95.8, 12],
   ];
   const field = sky.querySelector(".paper-sky-field");
-  positions.forEach(([wide, narrow, y, size], index) => {
+  positions.forEach(([x, y, narrowX, narrowY, size], index) => {
     const star = document.createElement("span");
     star.className = "paper-sky-star";
-    star.style.setProperty("--star-left", `${wide}%`);
-    star.style.setProperty("--star-narrow-left", `${narrow}%`);
+    star.style.setProperty("--star-left", `${x}%`);
+    star.style.setProperty("--star-narrow-left", `${narrowX}%`);
+    star.style.setProperty("--star-narrow-top", `${narrowY}%`);
     star.style.setProperty("--star-top", `${y}%`);
     star.style.setProperty("--star-size", `${size}px`);
     star.style.setProperty("--star-period", `${5.2 + (index % 5) * .85}s`);
