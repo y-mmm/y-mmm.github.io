@@ -52,17 +52,16 @@ const blogTags = [...new Set(blogPosts.flatMap(post => post.tags))];
 
 const query = new URLSearchParams(location.search);
 const activePage = document.body.dataset.page || query.get("page") || "blog";
-const theme = query.get("theme") === "yellow" ? "yellow" : "blue";
+const theme = document.documentElement.dataset.theme;
 const language = query.get("lang") === "en" ? "en" : "zh-CN";
 const ui = label => language === "en" && Object.hasOwn(englishUi, label) ? englishUi[label] : label;
 document.documentElement.lang = language;
-document.documentElement.dataset.theme = theme;
 document.body.dataset.page = activePage;
 
 function pageLink(page, params = {}) {
   const search = new URLSearchParams();
   if (page !== "home") search.set("page", page);
-  if (theme === "yellow") search.set("theme", theme);
+  if (theme !== "blue" || query.get("theme") === "blue") search.set("theme", theme);
   if (language === "en") search.set("lang", language);
   for (const [key, value] of Object.entries(params)) {
     if (value) search.set(key, value);
@@ -122,17 +121,10 @@ topbar.innerHTML = `
     ${tools.map(([label, name]) => {
       const accessible = `class="tool" title="${ui(label)}" aria-label="${ui(label)}"`;
       if (name === "github") return `<a ${accessible} href="${safeText(siteSettings.github)}" target="_blank" rel="noopener noreferrer">${icon(name)}</a>`;
-      const popup = name === "palette" ? "" : ` aria-haspopup="dialog" aria-controls="${name}-panel"`;
-      return `<button ${accessible} type="button" id="${name}-toggle"${popup}>${icon(name)}</button>`;
+      return `<button ${accessible} type="button" id="${name}-toggle" aria-haspopup="dialog" aria-controls="${name}-panel">${icon(name)}</button>`;
     }).join("")}
   </div>`;
 
-document.getElementById("palette-toggle").addEventListener("click", () => {
-  const nextTheme = theme === "blue" ? "yellow" : "blue";
-  const next = new URL(location.href);
-  next.searchParams.set("theme", nextTheme);
-  location.href = next.href;
-});
 for (const link of document.querySelectorAll("[data-page-link]")) {
   link.href = pageLink(link.dataset.pageLink, { entry: link.dataset.entry, filter: link.dataset.filter });
 }

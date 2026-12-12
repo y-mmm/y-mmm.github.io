@@ -27,6 +27,30 @@ dialog("globe", "语言选择", `
     ${languageOption("en", "English")}
   </div>`);
 
+const paperColors = [["blue", "浅蓝"], ["yellow", "浅黄"], ["night", "夜蓝"]];
+const palettePanel = dialog("palette", "背景颜色选择", `
+  <div class="paper-color-options">${paperColors.map(([color, label]) =>
+    `<button type="button" value="${color}" aria-pressed="${theme === color}">
+      <span class="paper-color-swatch" aria-hidden="true"></span><span>${ui(label)}</span>
+    </button>`).join("")}
+  </div>`);
+for (const option of palettePanel.querySelectorAll(".paper-color-options button")) {
+  option.addEventListener("click", () => {
+    const color = option.value;
+    const next = new URL(location.href);
+    next.searchParams.set("theme", color);
+    try {
+      localStorage.setItem("star-jar-paper-color", color);
+      if (color === "blue") next.searchParams.delete("theme");
+    } catch {}
+    if (color === theme) {
+      palettePanel.close();
+      return;
+    }
+    location.assign(next.href);
+  });
+}
+
 const searchPanel = dialog("search", "搜索内容", `
   <form class="site-search" role="search">
     <label for="search-keyword">${ui("输入关键词")}</label>

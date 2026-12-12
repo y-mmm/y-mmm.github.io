@@ -109,6 +109,7 @@ const aboutProfile = {
 const englishUi = {
   "首页": "Home", "博客": "Blog", "项目": "Projects", "作品": "Works", "关于": "About",
   "主导航": "Main navigation", "语言选择": "Language", "背景颜色选择": "Paper color", "搜索": "Search",
+  "浅蓝": "Light blue", "浅黄": "Light yellow", "夜蓝": "Night blue",
   "搜索内容": "Search the site", "输入关键词": "Enter a keyword", "文章、项目或作品": "Posts, projects, or works",
   "输入关键词开始搜索。": "Enter a keyword to start searching.", "没有找到相关内容。": "No results found.",
   "搜索结果": "Search results", "关闭": "Close", "篇": "posts", "结果": "results",
