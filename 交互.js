@@ -166,3 +166,56 @@ searchPanel.querySelector(".site-search").addEventListener("submit", event => {
   updateResults();
   results.querySelector("a")?.focus();
 });
+
+(() => {
+  if (query.get("motion") === "off") return;
+
+  const sheet = document.querySelector(".sheet");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const sky = document.createElement("div");
+  sky.className = "paper-sky";
+  sky.setAttribute("aria-hidden", "true");
+  sky.innerHTML = '<div class="paper-sky-field"></div><div class="paper-sky-taps"></div>';
+  sheet.querySelector(".paper-fibres").after(sky);
+
+  // Desktop and narrow-screen positions keep the stars around the reading areas.
+  const positions = [
+    [4, 3, 16, 6], [36, 78, 12, 4], [61, 94, 14, 6],
+    [8, 8, 37, 4], [43, 35, 33, 5], [89, 89, 30, 4],
+    [96, 97, 48, 7], [3, 3, 61, 4], [93, 92, 63, 5],
+    [7, 6, 81, 6], [51, 44, 85, 4], [97, 97, 87, 4],
+    [74, 81, 92, 5],
+  ];
+  const field = sky.querySelector(".paper-sky-field");
+  positions.forEach(([wide, narrow, y, size], index) => {
+    const star = document.createElement("span");
+    star.className = "paper-sky-star";
+    star.style.setProperty("--star-left", `${wide}%`);
+    star.style.setProperty("--star-narrow-left", `${narrow}%`);
+    star.style.setProperty("--star-top", `${y}%`);
+    star.style.setProperty("--star-size", `${size}px`);
+    star.style.setProperty("--star-period", `${5.2 + (index % 5) * .85}s`);
+    star.style.setProperty("--star-delay", `${-((index * 2.37) % 7)}s`);
+    field.append(star);
+  });
+
+  field.insertAdjacentHTML("beforeend", '<span class="paper-sky-meteor"></span><span class="paper-sky-meteor"></span>');
+
+  const taps = sky.querySelector(".paper-sky-taps");
+  const content = "a, button, input, select, textarea, label, summary, [role='button'], [contenteditable], img, video, .paper, .home-card, .home-intro h1, .home-intro p, .home-scene, .topbar, .home-section-title, .page-heading h1, .page-heading p";
+  sheet.addEventListener("click", event => {
+    if (event.detail === 0 || event.button !== 0 || event.defaultPrevented ||
+        reducedMotion.matches || sheet.hasAttribute("data-opening") ||
+        !(event.target instanceof Element) || event.target.closest(content)) return;
+
+    const bounds = taps.getBoundingClientRect();
+    const star = document.createElement("span");
+    star.className = "paper-tap-star";
+    star.style.left = `${100 * (event.clientX - bounds.left) / bounds.width}%`;
+    star.style.top = `${100 * (event.clientY - bounds.top) / bounds.height}%`;
+    star.innerHTML = '<span class="paper-tap-star-mark"></span>';
+    if (taps.childElementCount >= 6) taps.firstElementChild.remove();
+    taps.append(star);
+    window.setTimeout(() => star.remove(), 700);
+  });
+})();

@@ -255,3 +255,171 @@ button { background: none; border: 0; }
 @media (max-width: 1490px) {
   :root { --shell: calc(100vw - 96px); }
 }
+
+.paper-sky {
+  --sky-ink: #7968AD;
+  --sky-warm: #AB7732;
+  --sky-rise: #9C662A;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+:root[data-theme="night"] .paper-sky {
+  --sky-ink: #C8BBF2;
+  --sky-warm: #F1CB84;
+  --sky-rise: #FFE0A1;
+}
+
+.paper-sky-field {
+  position: fixed;
+  inset: 0;
+}
+
+.paper-sky-taps {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.paper-sky-star,
+.paper-tap-star-mark {
+  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%);
+  background: currentColor;
+}
+
+.paper-sky-star {
+  position: absolute;
+  left: var(--star-left);
+  top: var(--star-top);
+  width: var(--star-size);
+  height: var(--star-size);
+  color: var(--sky-ink);
+  opacity: .37;
+}
+
+.paper-sky-star:nth-child(3n + 1) { color: var(--sky-warm); }
+.paper-sky-star:nth-child(3n + 2) { clip-path: none; border-radius: 50%; }
+
+.paper-sky-meteor {
+  --meteor-delay: 7s;
+  --meteor-period: 24s;
+  --meteor-x: max(-34vw, -370px);
+  --meteor-y: min(11vh, 105px);
+  display: none;
+  position: absolute;
+  left: 76%;
+  top: 7%;
+  color: var(--sky-ink);
+  opacity: 0;
+}
+
+.paper-sky-meteor:last-child {
+  --meteor-delay: 16s;
+  --meteor-period: 38s;
+  left: 53%;
+  top: 16%;
+  color: var(--sky-warm);
+}
+
+.paper-sky-meteor::before {
+  content: "";
+  display: block;
+  width: clamp(34px, 6vw, 82px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  transform: rotate(-18deg);
+  transform-origin: left center;
+}
+
+.paper-sky-meteor::after {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 760px) {
+  .paper-sky-meteor { --meteor-x: -44vw; --meteor-y: 7vh; left: 86%; top: 13%; }
+  .paper-sky-meteor:last-child { left: 92%; top: 22%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-sky-meteor {
+    display: block;
+    animation: paper-sky-meteor var(--meteor-period) var(--meteor-delay) linear infinite both;
+  }
+  .sheet[data-opening] .paper-sky-meteor { animation-play-state: paused; }
+}
+
+@keyframes paper-sky-meteor {
+  0% { opacity: 0; transform: translate(0, 0); }
+  1% { opacity: .70; }
+  3% { opacity: .58; }
+  5%, 100% { opacity: 0; transform: translate(var(--meteor-x), var(--meteor-y)); }
+}
+
+.paper-tap-star {
+  position: absolute;
+  width: 0;
+  height: 0;
+  color: var(--sky-rise);
+}
+
+.paper-tap-star-mark {
+  position: absolute;
+  inset: -12px auto auto -12px;
+  width: 24px;
+  height: 24px;
+  animation: paper-star-rise .62s ease-out both;
+}
+
+.paper-tap-star::before,
+.paper-tap-star::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sky-ink);
+  animation: paper-star-dust .50s .06s ease-out both;
+}
+
+.paper-tap-star::before { --dust-x: -14px; --dust-y: -8px; }
+.paper-tap-star::after { --dust-x: 16px; --dust-y: -13px; }
+
+@media (max-width: 760px) {
+  .paper-sky-star { left: var(--star-narrow-left); }
+  .paper-sky-star:nth-child(3n + 2) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-sky-star { animation: paper-sky-twinkle var(--star-period) var(--star-delay) ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-sky-taps { display: none; }
+}
+
+@keyframes paper-sky-twinkle {
+  0%, 54%, 100% { opacity: .25; transform: scale(.82); }
+  20% { opacity: .76; transform: scale(1.22); }
+  31% { opacity: .48; transform: scale(.96); }
+}
+
+@keyframes paper-star-rise {
+  0% { opacity: 0; transform: scale(.38); }
+  24% { opacity: .95; transform: translateY(-4px) scale(1.13) rotate(9deg); }
+  100% { opacity: 0; transform: translateY(-22px) scale(.52) rotate(24deg); }
+}
+
+@keyframes paper-star-dust {
+  0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+  30% { opacity: .62; }
+  100% { opacity: 0; transform: translate(var(--dust-x), var(--dust-y)) scale(.3); }
+}
