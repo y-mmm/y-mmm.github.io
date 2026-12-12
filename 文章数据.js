@@ -7,7 +7,8 @@ const articles = [
     summary: "整理语镜的复赛方案，记录拍照识别、儿童与青年双模式，以及图鉴、现实任务和复习如何串成一条学习路径。",
     category: "产品设计",
     tags: ["AIGC", "语言学习", "vivo 快应用"],
-    cover: "素材/项目/语镜/poster.png",
+    cover: "素材/项目/语镜/poster-preview.webp",
+    coverThumbnail: "素材/项目/语镜/poster-thumbnail.webp",
     coverAlt: "语镜 LinguaLens 复赛海报",
     projectId: "lingualens",
     body: [
@@ -701,7 +702,7 @@ const articles = [
       },
       {
         "type": "image",
-        "src": "素材/文章/微恐游戏研究/figure-6.png",
+        "src": "素材/文章/微恐游戏研究/figure-6.webp",
         "alt": "微恐五维设计模型，列出强度、安全区、场景、玩法与社交五项维度",
         "caption": "图六 微恐五维设计模型"
       },

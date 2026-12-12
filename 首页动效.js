@@ -49,7 +49,7 @@
   const background = sheet.querySelector('.background-fill');
   const paperColor = getComputedStyle(background).backgroundColor;
   const fibres = new Image();
-  fibres.src = '素材/纸纤维.png';
+  fibres.src = '素材/纸纤维.webp';
   const star = new Image();
   star.src = '素材/首页分层/入场飞星.png';
   let paperGrain;

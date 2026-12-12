@@ -114,7 +114,7 @@ const filters = { category: selectedCategory, tag: selectedTag };
 const currentSection = activePage === "article" ? "blog" : activePage;
 const topbar = document.getElementById("topbar");
 topbar.innerHTML = `
-  <a class="brand" href="${pageLink("home")}"><img class="brand-mark" src="素材/星星罐站标.png" width="59" height="42" alt="" data-layer="小标识"><span data-layer="站名">y_mmm的星星罐</span></a>
+  <a class="brand" href="${pageLink("home")}"><picture class="asset-picture"><source media="(max-width: 760px)" srcset="素材/星星罐站标-手机.webp"><img class="brand-mark" src="素材/星星罐站标.webp" width="59" height="42" alt="" data-layer="小标识"></picture><span data-layer="站名">y_mmm的星星罐</span></a>
   <nav class="navigation" aria-label="${ui("主导航")}" data-layer="导航文字">
     ${nav.map(([label, page]) => `<a href="${safeText(pageLink(page))}"${currentSection === page ? ' aria-current="page"' : ""}>${ui(label)}</a>`).join("")}
   </nav>
@@ -138,7 +138,7 @@ for (const link of document.querySelectorAll("[data-page-link]")) {
 }
 
 function decoration() {
-  return '<img class="decoration" data-layer="彩铅装饰" src="素材/彩铅星星与雨滴.png" alt="" aria-hidden="true">';
+  return '<picture class="asset-picture" aria-hidden="true"><source media="(max-width: 760px)" srcset="素材/彩铅星星与雨滴-手机.webp"><img class="decoration" data-layer="彩铅装饰" src="素材/彩铅星星与雨滴.webp" alt=""></picture>';
 }
 
 function heading(title, description) {
@@ -200,7 +200,7 @@ function blog() {
   const listed = selectedCategory ? matchingTag.filter(post => post.category === selectedCategory) : matchingTag;
   const archiveTitle = [selectedCategory, selectedTag].filter(Boolean).map(ui).join(" · ") || ui("全部文章");
   const rows = listed.map(post => {
-    const cover = imagePath(post.cover);
+    const cover = imagePath(post.coverThumbnail || post.cover);
     const href = safeText(postLink(post, filters));
     return `<article class="post-row${cover ? " with-cover" : ""}">
       ${cover ? `<img class="post-cover" src="${cover}" alt="" loading="lazy">` : ""}
@@ -521,14 +521,18 @@ function arrangeArtworkWall(wall) {
   new ResizeObserver(layout).observe(wall);
 }
 
-function workDetail({ title, category, image, preview, alt, projectId, originalDownload }) {
+function workDetail({ title, category, image, preview, mobilePreview, thumbnail, alt, projectId, originalDownload }) {
   const original = imagePath(image);
   const source = imagePath(preview) || original;
+  const mobile = imagePath(mobilePreview || thumbnail);
   const project = findProject(projectId);
   const fullImage = originalDownload ? source : original;
   const fullLabel = originalDownload ? "查看大图" : "查看原图";
   return `<figure class="paper work-card work-with-image">
-    <div class="placeholder work-preview with-artwork"><img class="work-image" src="${source}" alt="${safeText(alt || title)}"></div>
+    <div class="placeholder work-preview with-artwork"><picture class="asset-picture">
+      ${mobile ? `<source media="(max-width: 760px)" srcset="${mobile}">` : ""}
+      <img class="work-image" src="${source}" alt="${safeText(alt || title)}" decoding="async">
+    </picture></div>
     <figcaption class="work-label">
       <h2>${safeText(title)}</h2>
       <span>${safeText(ui(category))}</span>

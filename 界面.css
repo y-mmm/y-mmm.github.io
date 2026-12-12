@@ -24,6 +24,8 @@
 :root[data-theme="yellow"] { --paper: var(--yellow-paper); }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
+.asset-picture { display: contents; }
+.asset-picture > source { display: none; }
 .paper-edge-definitions { position: absolute; pointer-events: none; }
 h1, h2, h3, p, figure, ul { margin: 0; }
 button, a { font: inherit; color: inherit; }
@@ -35,7 +37,7 @@ button { background: none; border: 0; }
 .paper-fibres {
   z-index: -2;
   opacity: .15;
-  background: url("素材/纸纤维.png") repeat;
+  background: url("素材/纸纤维.webp") repeat;
 }
 .corner-decoration {
   position: absolute;

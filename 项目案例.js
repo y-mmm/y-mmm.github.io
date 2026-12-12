@@ -132,7 +132,7 @@ const projectCases = new Map([
           },
           {
             type: "image",
-            src: "素材/项目/语镜/poster.png",
+            src: "素材/项目/语镜/poster-preview.webp",
             alt: "语镜 LinguaLens 复赛海报，展示拍照、情境表达、现实探索与语言图谱",
             caption: "复赛海报",
           },
