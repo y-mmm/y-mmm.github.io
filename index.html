@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>y_mmm的星星罐</title>
+    <link rel="stylesheet" href="界面.css">
+    <link rel="stylesheet" href="首页分层.css">
+    <link rel="stylesheet" href="手机布局.css">
+    <link rel="stylesheet" href="项目案例.css">
+    <script src="站点设置.js" defer></script>
+    <script src="文章数据.js" defer></script>
+    <script src="原稿正文.js" defer></script>
+    <script src="作品数据.js" defer></script>
+    <script src="项目案例.js" defer></script>
+    <script src="项目数据.js" defer></script>
+    <script src="界面.js" defer></script>
+    <script src="交互.js" defer></script>
+    <script src="首页动效.js" defer></script>
+  </head>
+  <body>
+    <svg class="paper-edge-definitions" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="paper-edge" x="-4%" y="-10%" width="108%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".035 .16" numOctaves="2" seed="13" result="edge-noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="edge-noise" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
+    <template id="home-layout">
+      <main class="sheet homepage-artboard" style="--posts-left:88px;--posts-top:534px;--posts-width:735px;--project-width:769px;--cards-gap:5px" data-opening-duration="1400">
+        <div class="background-fill" data-layer="底色" aria-hidden="true"></div>
+        <div class="paper-fibres" data-layer="纸纤维" aria-hidden="true"></div>
+        <img class="home-layer" src="素材/首页分层/页底纸带.png" alt="" data-layer="页底纸带" style="left:0px;bottom:0;width:1672px;height:169px;">
+        <img class="home-layer" src="素材/首页分层/项目栏装饰.png" alt="" data-layer="项目栏装饰" style="left:829px;top:476px;width:406px;height:105px;">
+        <img class="home-layer" src="素材/首页分层/文章栏装饰.png" alt="" data-layer="文章栏装饰" style="left:88px;top:464px;width:538px;height:96px;">
+        <img class="home-layer" src="素材/首页分层/标题笔划.png" alt="" data-layer="标题笔划" style="left:120px;top:192px;width:246px;height:32px;">
+        <img class="home-layer" src="素材/首页分层/导航彩铅.png" alt="" data-layer="导航彩铅" style="left:400px;top:10px;width:342px;height:64px;">
+        <header id="topbar" class="topbar home-topbar"></header>
+
+        <header class="home-intro" data-layer="首页简介">
+          <h1>记录、创作与探索。</h1>
+          <p>一个关于写作、创作与实践的个人博客，<br>记录灵感、项目与成长的点滴。</p>
+        </header>
+
+        <div class="home-scene" aria-hidden="true">
+        <div class="home-scene-picture">
+        <img class="home-layer" src="素材/首页分层/首页主插画.png" alt="" data-layer="首页主插画" style="left:0px;top:0px;width:1672px;height:941px;">
+        <img class="home-layer" src="素材/首页分层/音符-上.png" alt="" data-layer="音符-上" data-motion="note" style="left:1471px;top:62px;width:73px;height:67px;transform-origin:74% 20%">
+        <img class="home-layer" src="素材/首页分层/音符.png" alt="" data-layer="音符" data-motion="note" style="left:1546px;top:106px;width:61px;height:59px;transform-origin:83% 15%">
+        <img class="home-layer" src="素材/首页分层/雨滴-右.png" alt="" data-layer="雨滴-右" data-motion="rain" style="left:1543px;top:236px;width:42px;height:64px;transform-origin:50% 10%">
+        <img class="home-layer" src="素材/首页分层/雨滴.png" alt="" data-layer="雨滴" data-motion="rain" style="left:1495px;top:291px;width:39px;height:63px;transform-origin:49% 11%">
+        <img class="home-layer" src="素材/首页分层/闪烁星-右.png" alt="" data-layer="闪烁星-右" data-motion="spark" style="left:1393px;top:56px;width:55px;height:52px;transform-origin:50% 50%">
+        <img class="home-layer" src="素材/首页分层/闪烁星-中.png" alt="" data-layer="闪烁星-中" data-motion="spark" style="left:793px;top:148px;width:41px;height:48px;transform-origin:50% 50%">
+        <img class="home-layer" src="素材/首页分层/闪烁星-左.png" alt="" data-layer="闪烁星-左" data-motion="spark" style="left:656px;top:213px;width:49px;height:53px;transform-origin:50% 50%">
+        </div>
+        </div>
+
+        <div class="home-sections">
+        <section aria-labelledby="home-posts-title">
+          <h2 class="home-section-title home-posts-title" id="home-posts-title">最近文章</h2>
+          <a class="home-more home-posts-more" href="./?page=blog" data-page-link="blog">查看更多 <span aria-hidden="true">→</span></a>
+          <div class="home-card home-card-posts" style="--card-top:534px;--card-height:330px"><img class="home-card-paper" src="素材/首页分层/文章卡纸面.png" alt="" data-layer="文章卡纸面">
+          <ul class="home-entries"></ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="home-projects-title">
+          <h2 class="home-section-title home-projects-title" id="home-projects-title">项目</h2>
+          <a class="home-more home-projects-more" href="./?page=projects" data-page-link="projects">查看更多 <span aria-hidden="true">→</span></a>
+          <div class="home-card home-card-project" style="--card-top:552px;--card-height:265px"><img class="home-card-paper" src="素材/首页分层/项目卡纸面.png" alt="" data-layer="项目卡纸面"><img class="home-project-cover" src="素材/项目/桌宠沙盒/build-mode.png" width="205" height="152" alt="桌宠沙盒 Demo 的房间建造界面" data-layer="项目封面">
+          <div class="home-project-copy">
+            <h3><a class="home-project-link" href="./?page=projects&amp;entry=desktop-pet-sandbox" data-page-link="projects" data-entry="desktop-pet-sandbox">桌宠沙盒 Demo</a></h3>
+            <p>照料桌宠、外出探索，再为它布置房间。</p>
+            <div class="tags"><a class="tag" href="./?page=projects&amp;filter=游戏策划" data-page-link="projects" data-filter="游戏策划">游戏策划</a><a class="tag blue" href="./?page=projects&amp;filter=游戏开发" data-page-link="projects" data-filter="游戏开发">游戏开发</a></div>
+          </div>
+          </div>
+        </section>
+        </div>
+      </main>
+    </template>
+    <template id="page-layout">
+      <div class="sheet">
+        <div class="background-fill" data-layer="底色" aria-hidden="true"></div>
+        <div class="paper-fibres" data-layer="纸纤维" aria-hidden="true"></div>
+        <img class="corner-decoration" data-layer="左下角彩铅装饰" src="素材/内页左下星星.png" alt="" aria-hidden="true">
+        <header class="topbar" id="topbar"></header>
+        <main id="view"></main>
+      </div>
+    </template>
+    <script>
+      (() => {
+        const page = new URLSearchParams(location.search).get("page");
+        const isHome = page === null || page === "home";
+        if (isHome) {
+          document.body.dataset.page = "home";
+          document.title = "y_mmm的星星罐 · 首页";
+        }
+        const layout = document.getElementById(isHome ? "home-layout" : "page-layout");
+        layout.after(layout.content);
+      })();
+    </script>
+  </body>
+</html>

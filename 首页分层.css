@@ -1,0 +1,107 @@
+.sheet.homepage-artboard {
+  height: auto;
+  min-height: 941px;
+  padding: var(--posts-top) 0 77px;
+}
+
+.home-sections {
+  display: grid;
+  grid-template-columns: var(--posts-width) var(--project-width);
+  align-items: start;
+  column-gap: var(--cards-gap);
+  margin-left: var(--posts-left);
+}
+
+.home-layer {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home-card {
+  position: relative;
+  margin-top: calc(var(--card-top) - var(--posts-top));
+  min-height: var(--card-height);
+  isolation: isolate;
+}
+
+.home-card-paper {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.home-card-posts { padding: 39px 71px 27px 88px; }
+.home-card-posts .home-entries {
+  position: static;
+  width: 100%;
+  grid-auto-rows: minmax(88px, auto);
+}
+
+.home-card-project { padding: 67px 89px 24px 299px; }
+.home-card-project .home-project-copy { position: static; width: 100%; }
+.home-project-cover { position: absolute; top: 54px; left: 62px; object-fit: contain; border-radius: 8px; pointer-events: none; }
+
+.home-opening {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  will-change: opacity;
+}
+
+.home-opening-skip {
+  position: absolute;
+  z-index: 11;
+  top: 16px;
+  right: clamp(12px, 3vw, 40px);
+  min-height: 44px;
+  padding: 7px 17px;
+  border: 1px solid #c7bad9;
+  border-radius: 24px;
+  background: var(--paper);
+  color: #403667;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-opening-skip:hover { background: var(--lavender); }
+.home-opening-skip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .homepage-artboard[data-ambient] [data-motion="spark"] { animation: pencil-twinkle 4.8s ease-in-out var(--phase, -.6s) infinite; }
+  .homepage-artboard[data-ambient] [data-layer="闪烁星-中"] { --phase: -2.1s; }
+  .homepage-artboard[data-ambient] [data-layer="闪烁星-右"] { --phase: -3.7s; }
+  .homepage-artboard[data-ambient] [data-motion="rain"] { animation: pencil-rain var(--period, 3.1s) ease-in-out var(--phase, -.4s) infinite; }
+  .homepage-artboard[data-ambient] [data-layer="雨滴-右"] { --period: 3.7s; --phase: -1.8s; --drift: -5px; --drop: 11px; }
+  .homepage-artboard[data-ambient] [data-motion="note"] { animation: pencil-note var(--period, 4.8s) ease-in-out var(--phase, -1s) infinite; }
+  .homepage-artboard[data-ambient] [data-layer="音符-上"] { --period: 5.4s; --phase: -2.9s; --lean: -9deg; }
+}
+
+@keyframes pencil-twinkle {
+  0%, 58%, 100% { filter: none; opacity: 1; transform: none; }
+  14% { opacity: .66; }
+  28% { filter: brightness(1.26) saturate(.9); opacity: 1; transform: scale(1.15); }
+  43% { opacity: .82; transform: scale(1.02); }
+}
+
+@keyframes pencil-rain {
+  0%, 100% { transform: translate(0, -3px) rotate(-3deg); }
+  47% { transform: translate(var(--drift, 4px), var(--drop, 14px)) rotate(7deg); }
+  74% { transform: translate(-2px, 4px) rotate(-4deg); }
+}
+
+@keyframes pencil-note {
+  0%, 67%, 100% { transform: none; }
+  24% { transform: translate(2px, -9px) rotate(var(--lean, 9deg)); }
+  43% { transform: translate(0, -3px) rotate(-4deg); }
+}
