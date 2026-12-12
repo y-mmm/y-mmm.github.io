@@ -1,4 +1,58 @@
 const projectCases = new Map([
+  ["dagong-practice", {
+    context: "课程复习 · Web 应用",
+    github: "https://github.com/y-mmm/dagong-practice",
+    links: [{ label: "打开大工刷题", href: "https://dagong-practice.onrender.com/" }],
+    introduction: "大工刷题面向大连理工大学学生，把课后生词、课程小测、章节作业和复习试卷整理成可以按范围练习的题库。复习时可以只选最近学过的几课，也可以在考前练习整个章节，做完再回到错题本针对性复习。",
+    blog: { date: "2026-12-12", category: "应用开发", tags: ["课程复习", "刷题工具"] },
+    facts: [
+      ["使用对象", "大连理工大学学生"],
+      ["题库范围", "日语、创新方法、马原"],
+      ["技术栈", "Next.js、Prisma、PostgreSQL"],
+    ],
+    sections: [
+      {
+        id: "dagong-workflow",
+        title: "从选范围到做完一组题",
+        introduction: "进入科目后先选课次或章节，再决定题量。可以用少量题检查某一课，也可以选择全部题目做一次完整复习。",
+        body: [
+          { type: "paragraph", text: "以综合日语 3 的词汇练习为例，可以勾选第 44 至 50 课中的任意范围，再按读音、写法或片假名选题型。练习会优先使用已整理的课程词汇小测，课后词条也会生成练习题。答题页标出课次、题目来源和当前进度，做完可以查看本轮正确率。" },
+          { type: "paragraph", text: "想先过一遍生词时，可以切到单词表查看词形、读音和释义，也可以从题目总览了解这一课有哪些题型。语法另有练习和题目总览入口，按课次筛选学习通小测、助词作业和复习题。" },
+        ],
+        media: [
+          { type: "image", src: "素材/项目/大工刷题/japanese-setup.webp", alt: "综合日语 3 单词练习设置，左侧为科目与功能导航，右侧可选择课次、题型和题量", caption: "综合日语 3 · 按课次、题型和题量组卷" },
+          { type: "image", src: "素材/项目/大工刷题/japanese-practice.webp", alt: "日语单词答题页，上方显示课程和当前进度，下方列出答案选项", caption: "答题页 · 题目来源、选项和本轮进度" },
+        ],
+      },
+      {
+        id: "dagong-courses",
+        title: "三门课怎样组织题库",
+        body: [
+          { type: "paragraph", text: "综合日语 3 按课次组织生词和语法，适合跟着课堂进度复习。创造性思维与创新方法汇集学习通章节作业和历年题库，按章节组卷，并处理题干和答案相同的重复题。单选和多选使用各自的作答方式，多选需要选全正确选项。" },
+          { type: "paragraph", text: "马克思主义基本原理收录了 390 道机考题库和复习试卷选择题，分为绪论、第一至第四章及复习试卷。想模拟答题时可以按章练，想快速过一轮时可以切到背题模式，逐题查看题干、选项和正确答案。" },
+        ],
+        media: [
+          { type: "image", src: "素材/项目/大工刷题/mayuan-review.webp", alt: "马原背题模式，顶部有章节筛选、上一题和下一题，下方显示题目与正确答案", caption: "马原 · 按章节浏览并逐题背诵" },
+          { type: "image", src: "素材/项目/大工刷题/innovation-mobile.webp", alt: "手机上的创造性思维与创新方法练习设置，可勾选章节和设置题量", caption: "创造性思维与创新方法 · 手机端章节练习" },
+        ],
+      },
+      {
+        id: "dagong-review",
+        title: "错题再练与下次续做",
+        body: [
+          { type: "paragraph", text: "题目第一次答错时会进错题本，后来再次答错会累计错误次数。错题卡可以回看最近一次错答和正确答案，再按范围从错题里组卷。题目会保留到使用者主动移出，方便把反复出错的内容留到下一轮。" },
+          { type: "paragraph", text: "关掉网页前没做完的一轮会暂存在当前浏览器。下次回到同一科目，可以继续原来那份题、当前进度和答题状态，也可以丢弃旧进度重新组卷。答题和错题记录通过浏览器个人标识关联数据库，未完成的一轮则留在本机浏览器里。" },
+        ],
+      },
+      {
+        id: "dagong-implementation",
+        title: "技术实现",
+        body: [
+          { type: "paragraph", text: "前端和接口都使用 Next.js，浏览器负责选题条件、答题交互和续练状态，服务端处理组卷、判题与错题查询。Prisma 连接 PostgreSQL。课次、章节和题目来源字段用来筛选范围，答题记录和错题移除记录则分开保存。应用的在线版本部署在 Render。" },
+        ],
+      },
+    ],
+  }],
   ["spotlight-2026", {
     context: "聚光灯 2026 Game Jam",
     github: "https://github.com/Echo-Game-Studio-Infinite-Group/spotlight-2026/tree/feat/map",

@@ -107,6 +107,7 @@ const aboutProfile = {
 };
 
 const englishUi = {
+  "已上线": "Live", "打开大工刷题": "Open Dagong Practice",
   "首页": "Home", "博客": "Blog", "项目": "Projects", "作品": "Works", "关于": "About",
   "主导航": "Main navigation", "语言选择": "Language", "背景颜色选择": "Paper color", "搜索": "Search",
   "浅蓝": "Light blue", "浅黄": "Light yellow", "夜蓝": "Night blue",
