@@ -208,7 +208,10 @@ searchPanel.querySelector(".site-search").addEventListener("submit", event => {
     field.append(star);
   });
 
-  field.insertAdjacentHTML("beforeend", '<span class="paper-sky-meteor"></span><span class="paper-sky-meteor"></span>');
+  field.insertAdjacentHTML("beforeend", `
+    <span class="paper-sky-meteor"></span>
+    <span class="paper-sky-meteor paper-sky-meteor-middle"></span>
+    <span class="paper-sky-meteor paper-sky-meteor-low"></span>`);
 
   const taps = sky.querySelector(".paper-sky-taps");
   const content = "a, button, input, select, textarea, label, summary, [role='button'], [contenteditable], img, video, .paper, .home-card, .home-intro h1, .home-intro p, .home-scene, .topbar, .home-section-title, .page-heading h1, .page-heading p";

@@ -317,8 +317,8 @@ button { background: none; border: 0; }
 .paper-sky-meteor {
   --meteor-delay: 7s;
   --meteor-period: 24s;
-  --meteor-x: max(-34vw, -370px);
-  --meteor-y: min(11vh, 105px);
+  --meteor-x: max(-38vw, -425px);
+  --meteor-y: min(13vh, 120px);
   display: none;
   position: absolute;
   left: 76%;
@@ -327,11 +327,21 @@ button { background: none; border: 0; }
   opacity: 0;
 }
 
-.paper-sky-meteor:last-child {
+.paper-sky-meteor-middle {
   --meteor-delay: 16s;
   --meteor-period: 38s;
   left: 53%;
   top: 16%;
+}
+
+.paper-sky-meteor-low {
+  --meteor-delay: 25s;
+  --meteor-period: 64s;
+  --meteor-x: max(-23vw, -360px);
+  --meteor-y: min(9vh, 92px);
+  --meteor-flight: paper-sky-meteor-low;
+  left: 94%;
+  top: 84.5%;
 }
 
 .paper-sky-meteor::before {
@@ -356,14 +366,20 @@ button { background: none; border: 0; }
 }
 
 @media (max-width: 760px) {
-  .paper-sky-meteor { --meteor-x: -44vw; --meteor-y: 7vh; left: 86%; top: 13%; }
-  .paper-sky-meteor:last-child { left: 92%; top: 22%; }
+  .paper-sky-meteor { --meteor-x: -51vw; --meteor-y: 8vh; left: 86%; top: 13%; }
+  .paper-sky-meteor-middle { left: 92%; top: 22%; }
+  .paper-sky-meteor-low {
+    --meteor-x: -37vw;
+    --meteor-y: 6.5vh;
+    left: 92%;
+    top: 85.5%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .paper-sky-meteor {
     display: block;
-    animation: paper-sky-meteor var(--meteor-period) var(--meteor-delay) linear infinite both;
+    animation: var(--meteor-flight, paper-sky-meteor) var(--meteor-period) var(--meteor-delay) linear infinite both;
   }
   .sheet[data-opening] .paper-sky-meteor { animation-play-state: paused; }
 }
@@ -373,6 +389,13 @@ button { background: none; border: 0; }
   1% { opacity: .70; }
   3% { opacity: .58; }
   5%, 100% { opacity: 0; transform: translate(var(--meteor-x), var(--meteor-y)); }
+}
+
+@keyframes paper-sky-meteor-low {
+  0% { opacity: 0; transform: translate(0, 0); }
+  .5% { opacity: .66; }
+  1.4% { opacity: .52; }
+  2.2%, 100% { opacity: 0; transform: translate(var(--meteor-x), var(--meteor-y)); }
 }
 
 .paper-tap-star {
